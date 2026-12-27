@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsri Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<script>
+  try {
+    document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("theme")) || "dark";
+  } catch (e) {}
+</script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/habits.css">
+    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="css/focus.css">
+
+</head>
+<body>
+    <nav class="sidebar" aria-label="Main Navigation"><div class="logo">Etsri Desk</div>
+    
+        <button class="nav-btn" data-page="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="2"/>
+              <rect x="14" y="3" width="7" height="5" rx="2"/>
+              <rect x="14" y="12" width="7" height="9" rx="2"/>
+              <rect x="3" y="16" width="7" height="5" rx="2"/>
+            </svg>
+          </span>
+            <span class="nav-label">Översikt</span>
+        </button>
+
+        <button class="nav-btn" data-page="habits">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8 12.5l3 3 5-6"/>
+            </svg>
+          </span>
+            <span class="nav-label">Habits</span>
+        </button>
+
+        <button class="nav-btn" data-page="notes">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/>
+              <path d="M13.5 6.5l4 4"/>
+            </svg>
+          </span>
+            <span class="nav-label">Notes</span>
+        </button>
+
+        <button class="nav-btn" data-page="focus">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4.5"/>
+            </svg>
+          </span>
+            <span class="nav-label">Focus</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="theme-toggle">
+          <span class="nav-icon">☀</span>
+          <span class="nav-label">Light mode</span>
+        </button>
+    </nav>
+
+    <main>
+
+      <section id="dashboard" class="page">
+        <header class="dash-header">
+          <h1 id="dash-greeting">Welcome back</h1>
+          <p class="muted" id="dash-date"></p>
+        </header>
+      
+        <div class="dash-grid">
+          <article class="card stat-card">
+            <span class="stat-label">Habits today</span>
+            <span class="stat-value" id="dash-habits">0/0</span>
+            <span class="stat-sub" id="dash-habits-sub"></span>
+          </article>
+      
+          <article class="card stat-card">
+            <span class="stat-label">Current streak</span>
+            <span class="stat-value" id="dash-streak">0 days</span>
+            <span class="stat-sub" id="dash-streak-sub"></span>
+          </article>
+      
+          <article class="card stat-card">
+            <span class="stat-label">Focus today</span>
+            <span class="stat-value" id="dash-focus">0m</span>
+            <span class="stat-sub" id="dash-focus-sub"></span>
+          </article>
+      
+          <article class="card stat-card">
+            <span class="stat-label">Notes this week</span>
+            <span class="stat-value" id="dash-notes">0</span>
+            <span class="stat-sub" id="dash-notes-sub"></span>
+          </article>
+      
+          <article class="card card-wide">
+            <h2>Weekly focus</h2>
+            <div class="bar-chart" id="weekly-chart"></div>
+          </article>
+      
+          <article class="card card-side">
+            <h2>Latest journal</h2>
+            <p class="journal-title" id="journal-title"></p>
+            <p class="muted journal-preview" id="journal-preview"></p>
+          </article>
+        </div>
+      </section>
+
+        <section id="habits" class="page">
+            <header class="page-header">
+              <h1>Habits</h1>
+              <button id="add-habit-btn" class="btn-primary">+ Add habit</button>
+            </header>
+          
+            <form id="habit-form" class="card habit-form" hidden>
+              <input type="text" id="habit-name" placeholder="Habit name (e.g. Read 20 min)" required maxlength="40">
+              <input type="color" id="habit-color" value="#1ad598">
+              <button type="submit" class="btn-primary">Save</button>
+              <button type="button" id="cancel-habit-btn" class="btn-ghost">Cancel</button>
+            </form>
+          
+            <div class="habit-layout">
+              <div class="card">
+                <h2>Today</h2>
+                <ul id="habit-list" class="habit-list"></ul>
+                <p id="habit-empty" class="muted">No habits yet. Add your first one!</p>
+              </div>
+          
+              <div class="card">
+                <h2>Last 12 weeks</h2>
+                <div id="heatmap" class="heatmap"></div>
+              </div>
+            </div>
+          
+            <div class="habit-stats">
+              <article class="card stat-card">
+                <span class="stat-label">Done today</span>
+                <span class="stat-value" id="stat-today">0/0</span>
+              </article>
+              <article class="card stat-card">
+                <span class="stat-label">Best streak</span>
+                <span class="stat-value" id="stat-best">0 days</span>
+              </article>
+              <article class="card stat-card">
+                <span class="stat-label">Completion this week</span>
+                <span class="stat-value" id="stat-week">0%</span>
+              </article>
+            </div>
+          </section>
+
+          <section id="notes" class="page">
+            <header class="page-header">
+              <h1>Notes &amp; Journal</h1>
+              <button id="new-note-btn" class="btn-primary">+ New note</button>
+            </header>
+          
+            <div class="notes-layout">
+              <aside class="card notes-sidebar">
+                <input type="text" id="note-search" placeholder="Search notes...">
+          
+                <div class="note-filters">
+                  <button type="button" class="filter-btn active" data-filter="all">All</button>
+                  <button type="button" class="filter-btn" data-filter="note">Notes</button>
+                  <button type="button" class="filter-btn" data-filter="journal">Journal</button>
+                  <button type="button" class="filter-btn" data-filter="pinned">Pinned</button>
+                </div>
+          
+                <ul id="note-list" class="note-list"></ul>
+                <p id="note-list-empty" class="muted">Nothing here yet.</p>
+              </aside>
+          
+              <div class="card note-editor" id="note-editor" hidden>
+                <div class="editor-top">
+                  <select id="note-type">
+                    <option value="note">Note</option>
+                    <option value="journal">Journal</option>
+                  </select>
+                  <div class="editor-actions">
+                    <button type="button" id="note-pin" class="btn-ghost">☆ Pin</button>
+                    <button type="button" id="note-delete" class="btn-ghost">Delete</button>
+                  </div>
+                </div>
+          
+                <input type="text" id="note-title" class="note-title-input" placeholder="Title" maxlength="80">
+          
+                <div id="mood-row" class="mood-row" hidden>
+                  <span class="muted">Mood:</span>
+                </div>
+          
+                <input type="text" id="note-tags" placeholder="Tags, separated by commas">
+                <textarea id="note-body" placeholder="Start writing..."></textarea>
+          
+                <div class="editor-status">
+                  <span id="note-words">0 words</span>
+                  <span id="note-saved">Saved</span>
+                </div>
+              </div>
+          
+              <div class="card note-placeholder" id="note-placeholder">
+                <p class="muted">Select a note, or create a new one.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="focus" class="page">
+            <header class="page-header">
+              <h1>Focus Room</h1>
+            </header>
+          
+            <div class="card focus-card">
+              <div class="mode-tabs">
+                <button type="button" class="mode-btn active" data-mode="work">Work</button>
+                <button type="button" class="mode-btn" data-mode="short">Short break</button>
+                <button type="button" class="mode-btn" data-mode="long">Long break</button>
+              </div>
+          
+              <div class="timer-ring">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+                  <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="90"></circle>
+                </svg>
+                <div class="timer-text">
+                  <span id="timer-display">25:00</span>
+                  <span id="timer-label" class="muted">Work session</span>
+                </div>
+              </div>
+          
+              <input type="text" id="focus-label" placeholder="What are you working on?" maxlength="60">
+          
+              <div class="timer-controls">
+                <button type="button" id="focus-start" class="btn-primary">Start</button>
+                <button type="button" id="focus-reset" class="btn-ghost">Reset</button>
+                <button type="button" id="focus-skip" class="btn-ghost">Skip</button>
+              </div>
+          
+              <p class="muted focus-stats">
+                Today: <strong id="focus-sessions">0</strong> sessions ·
+                <strong id="focus-total">0m</strong> focused
+              </p>
+            </div>
+          
+            <details class="card focus-settings">
+              <summary>Timer settings</summary>
+              <div class="settings-grid">
+                <label>Work (min)
+                  <input type="number" id="set-work" min="1" max="180">
+                </label>
+                <label>Short break (min)
+                  <input type="number" id="set-short" min="1" max="60">
+                </label>
+                <label>Long break (min)
+                  <input type="number" id="set-long" min="1" max="60">
+                </label>
+              </div>
+            </details>
+          </section>
+
+    </main>
+    <script src="jss/storage.js"></script>
+    <script src="jss/dashboard.js"></script>
+    <script src="jss/habits.js"></script>
+    <script src="jss/notes.js"></script>
+    <script src="jss/focus.js"></script>
+    <script src="jss/app.js"></script>
+</body>
+</html>

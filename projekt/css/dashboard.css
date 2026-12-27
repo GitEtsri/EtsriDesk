@@ -1,0 +1,115 @@
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px; /* was var(--gap), which is 20px */
+  }
+
+  .dash-header {
+    margin-bottom: 32px;
+  }
+  
+  .dash-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .dash-header p {
+    margin-top: 6px;
+  }
+  
+  .muted {
+    color: var(--muted);
+  }
+  
+  /* ===== Grid ===== */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  
+  .card-wide { grid-column: span 3; }
+  .card-side { grid-column: span 1; }
+  
+  .card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+  
+  /* ===== Stat cards ===== */
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-top: 2px solid var(--accent);
+  }
+  
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 4px 0;
+  }
+  
+  .stat-sub {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  
+  /* ===== Bar chart ===== */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 180px;
+  }
+  
+  .bar {
+    position: relative;
+    flex: 1;
+    height: var(--h);
+    min-height: 4px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(to top, var(--primary), var(--secondary));
+  }
+  
+  .bar span {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  
+  .card-wide {
+    padding-bottom: 44px; /* room for the day labels */
+  }
+  
+  /* ===== Journal card ===== */
+  .journal-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .journal-preview {
+    font-size: 0.9rem;
+  }
+  
+  /* ===== Responsive (keep these last) ===== */
+  @media (max-width: 1000px) {
+    .dash-grid { grid-template-columns: repeat(2, 1fr); }
+    .card-wide,
+    .card-side { grid-column: span 2; }
+  }
+  
+  @media (max-width: 500px) {
+    .dash-grid { grid-template-columns: 1fr; }
+    .card-wide,
+    .card-side { grid-column: span 1; }
+  }

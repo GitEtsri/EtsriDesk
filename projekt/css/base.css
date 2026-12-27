@@ -1,0 +1,397 @@
+:root {
+
+    --bg: #06152b;
+    --sidebar-bg: #0a1d3b;
+    --card: #0e2240;
+    --card-hover: #132b4f;
+    --border: rgba(255, 255, 255, 0.08);
+  
+    --text: #e7edf5;
+    --muted: #809fb8;
+  
+    --primary: #3a36db;
+    --secondary: #0090ff;
+    --accent: var(--secondary); 
+  
+    --success: #1ad598;
+    --danger: #ea3a3d;
+    --warning: #f9b959;
+
+    --radius: 16px;
+    --gap: 20px;
+    --sidebar-width: 220px;
+  
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #dashboard { --accent: #0090ff; }
+  #habits    { --accent: #1ad598; }
+  #notes     { --accent: #7c4ef1; }
+  #focus     { --accent: #36dae9; }
+  
+
+  *,
+  *::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+  }
+  
+  h1, h2, h3, p {
+    margin: 0;
+  }
+  
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  
+
+  body {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.5;
+  }
+  
+  main {
+    flex: 1;
+    min-width: 0; 
+    padding: 32px;
+  }
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0 12px 24px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-btn:hover {
+  background: var(--card-hover);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    width: var(--sidebar-width);
+    height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+  }
+  
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 0 12px 24px;
+  }
+  
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: none;
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  
+  .nav-btn:hover {
+    background: var(--card-hover);
+    color: var(--text);
+  }
+  
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  
+  .nav-btn:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
+  
+  .nav-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+  }
+
+  .page {
+    display: none;
+  }
+  
+  .page.active {
+    display: block;
+  }
+  
+  .page > h1 {
+    margin-bottom: var(--gap);
+    font-size: 1.75rem;
+  }
+  
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--gap);
+  }
+  
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--gap);
+  }
+  
+  .page-header h1 { margin: 0; }
+  
+  .btn-primary,
+  .btn-ghost {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: filter 0.2s, background 0.2s;
+  }
+  
+  .btn-primary { background: var(--accent); color: #06152b; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  
+  .btn-ghost { background: none; border-color: var(--border); color: var(--muted); }
+  .btn-ghost:hover { background: var(--card-hover); color: var(--text); }
+  
+  input[type="text"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--text);
+    font: inherit;
+  }
+  
+  input[type="text"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  
+  [hidden] { display: none !important; }
+
+  /* ========== POLISH ========== */
+
+/* ----- extra variables ----- */
+:root {
+  --card-2: #0b1c36;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --glow-1: rgba(124, 78, 241, 0.25);
+  --glow-2: rgba(0, 144, 255, 0.18);
+}
+
+/* ----- light theme: only variables change ----- */
+[data-theme="light"] {
+  --bg: #eef3fa;
+  --sidebar-bg: #ffffff;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --card-hover: #e6eef9;
+  --border: rgba(6, 21, 43, 0.1);
+  --text: #0b1b33;
+  --muted: #5b7088;
+  --shadow: 0 8px 24px rgba(11, 27, 51, 0.08);
+  --glow-1: rgba(124, 78, 241, 0.12);
+  --glow-2: rgba(0, 144, 255, 0.1);
+}
+
+/* these two were hardcoded white, so they need a light version */
+[data-theme="light"] .heat-cell { background: rgba(11, 27, 51, 0.07); }
+[data-theme="light"] .ring-bg { stroke: rgba(11, 27, 51, 0.1); }
+
+/* ----- page background glows ----- */
+body {
+  background:
+    radial-gradient(700px circle at 85% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(600px circle at 10% 110%, var(--glow-2), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* ----- cards: depth, soft glow, gradient edge ----- */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  box-shadow:
+    var(--shadow),
+    0 0 24px color-mix(in srgb, var(--accent) 10%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    transparent 40%,
+    transparent 60%,
+    color-mix(in srgb, var(--accent) 25%, transparent)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* only the small cards lift, so the big editor doesn't jump around */
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    var(--shadow),
+    0 0 32px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ----- sidebar ----- */
+.nav-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.logo {
+  background: linear-gradient(90deg, var(--secondary), #7c4ef1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto; /* pushes it to the bottom of the sidebar */
+  padding: 12px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.theme-btn:hover { background: var(--card-hover); color: var(--text); }
+.theme-btn:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+
+/* ----- buttons ----- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, white));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* ----- small touches ----- */
+.page.active { animation: page-in 0.3s ease; }
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.heat-cell.l3 { box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent); }
+.bar { box-shadow: 0 0 16px color-mix(in srgb, var(--secondary) 40%, transparent); }
+
+#timer-display {
+  background: linear-gradient(180deg, var(--text), color-mix(in srgb, var(--accent) 60%, var(--text)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 159, 184, 0.4) transparent;
+}
+  
+
+  @media (max-width: 768px) {
+    :root { --sidebar-width: 72px; }
+  
+    .nav-label,
+    .logo { display: none; }
+  
+    .nav-btn { justify-content: center; }
+  
+    main { padding: 20px; }
+    .theme-btn { justify-content: center; }
+  }
